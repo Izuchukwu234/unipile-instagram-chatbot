@@ -47,6 +47,17 @@ exports.handler = async (event, context) => {
       };
     }
 
+    // Map account IDs to Instagram page names
+    const accountNames = {
+      'fFgMI5H2Q_q1Q5pmIAoFJQ': 'Go Fetch',
+      'n9WqIZPXQG6XvvsVik76mQ': 'Happiest',
+      'pFGcACUfQ0-RdtyfHPnRMg': 'ItsGoneViral',
+      'rjIk88TqQ8WHs0N37hmbXA': 'Get Lost',
+      'xZKVnRdYTcKcPQU4YzWACg': 'Ark Media'
+    };
+
+    const pageName = accountNames[AccountStatus.account_id] || 'Unknown Page';
+
     // Create a nice Slack message
     const statusEmoji = {
       'CREDENTIALS': '🔑',
@@ -63,13 +74,13 @@ exports.handler = async (event, context) => {
     };
 
     const slackMessage = {
-      text: `🚨 Instagram Account Disconnected`,
+      text: `🚨 Instagram Account Disconnected - ${pageName}`,
       blocks: [
         {
           type: "header",
           text: {
             type: "plain_text",
-            text: `${statusEmoji[AccountStatus.message]} Instagram Account Alert`,
+            text: `${statusEmoji[AccountStatus.message]} ${pageName} Alert`,
             emoji: true
           }
         },
@@ -78,11 +89,11 @@ exports.handler = async (event, context) => {
           fields: [
             {
               type: "mrkdwn",
-              text: `*Status:*\n${AccountStatus.message}`
+              text: `*Page Name:*\n${pageName}`
             },
             {
               type: "mrkdwn",
-              text: `*Account ID:*\n${AccountStatus.account_id}`
+              text: `*Status:*\n${AccountStatus.message}`
             },
             {
               type: "mrkdwn",
@@ -93,13 +104,6 @@ exports.handler = async (event, context) => {
               text: `*Time:*\n${new Date().toLocaleString()}`
             }
           ]
-        },
-        {
-          type: "section",
-          text: {
-            type: "mrkdwn",
-            text: "⚠️ *Action Required:* Please reconnect your Instagram account in Unipile to resume synchronization."
-          }
         }
       ]
     };
