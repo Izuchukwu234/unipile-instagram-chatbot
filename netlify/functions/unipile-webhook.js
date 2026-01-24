@@ -47,14 +47,10 @@ exports.handler = async (event, context) => {
       };
     }
 
-    // Map account IDs to Instagram page names
-    const accountNames = {
-      'fFgMI5H2Q_q1Q5pmIAoFJQ': 'Go Fetch',
-      'n9WqIZPXQG6XvvsVik76mQ': 'Happiest',
-      'pFGcACUfQ0-RdtyfHPnRMg': 'ItsGoneViral',
-      'rjIk88TqQ8WHs0N37hmbXA': 'Get Lost',
-      'xZKVnRdYTcKcPQU4YzWACg': 'Ark Media'
-    };
+    // Get account names from environment variable
+    const accountNames = process.env.ACCOUNT_NAMES 
+      ? JSON.parse(process.env.ACCOUNT_NAMES) 
+      : {};
 
     const pageName = accountNames[AccountStatus.account_id] || 'Unknown Page';
 
